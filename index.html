@@ -3,207 +3,192 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Team School CS2</title>
+    <title>Team School CS2 | Киберспорт</title>
     <style>
-        /* --- БАЗА: Жесткий черный фон --- */
         :root {
             --bg: #0b0b0b;
-            --card: #151515;
+            --card: #1a1a1a;
             --text: #ffffff;
-            --accent: #ff3b30; /* Твой красный */
-            --border: #2a2a2a;
+            --accent: #ff3b30;
+            --border: #333;
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
         
-        body {
-            background-color: var(--bg);
-            color: var(--text);
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            overflow-x: hidden;
-        }
+        body { background-color: var(--bg); color: var(--text); line-height: 1.6; }
 
-        /* --- СЕКЦИИ: Плотные отступы --- */
-        section {
-            padding: 40px 20px; /* Не 80px, а ровно 40px, как на скрине */
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        h2 {
-            font-size: 1.8rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            color: var(--text);
-            /* Красная линия слева, как на скрине */
-            border-left: 4px solid var(--accent); 
-            padding-left: 20px;
-            margin-bottom: 30px;
-        }
-
-        /* --- СЕТКА НОВОСТЕЙ: Карточки в ряд --- */
-        .news-grid {
-            display: grid;
-            /* Две колонки на ПК, одна на телефоне */
-            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); 
-            gap: 20px; /* Плотный зазор */
-        }
-
-        .news-card {
-            background-color: var(--card);
-            padding: 25px;
-            border-top: 2px solid var(--accent); /* Акцент сверху */
+        /* --- HEADER --- */
+        header {
+            text-align: center;
+            padding: 80px 20px;
+            min-height: 30vh;
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
-            height: 100%;
+            justify-content: center;
+            align-items: center;
         }
-
-        .date {
-            color: var(--accent);
-            font-size: 0.8rem;
+        h1 {
+            font-size: 4rem;
             text-transform: uppercase;
-            font-weight: bold;
+            letter-spacing: 10px;
+            color: var(--text);
+            text-shadow: 0 0 40px rgba(255, 59, 48, 0.6);
             margin-bottom: 10px;
         }
+        .subtitle { color: #666; font-size: 1.2rem; text-transform: uppercase; letter-spacing: 2px; }
 
-        .news-title {
-            font-size: 1.2rem;
-            margin-bottom: 15px;
-            line-height: 1.3;
+        /* --- SECTIONS --- */
+        section { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        h2 {
+            font-size: 2rem;
+            text-transform: uppercase;
+            color: var(--text);
+            border-left: 4px solid var(--accent);
+            padding-left: 20px;
+            margin: 60px 0 30px;
         }
 
-        .news-text {
-            color: #aaa;
-            font-size: 0.95rem;
-            line-height: 1.5;
+        /* --- NEWS GRID --- */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 30px;
         }
+        .news-card {
+            background: var(--card);
+            padding: 30px;
+            border-top: 2px solid var(--accent);
+            transition: transform 0.3s;
+        }
+        .news-card:hover { transform: translateY(-5px); }
+        .date { color: var(--accent); font-weight: bold; text-transform: uppercase; font-size: 0.85rem; margin-bottom: 10px; display: block; }
+        .news-title { color: var(--text); font-size: 1.4rem; margin-bottom: 15px; }
+        .news-text { color: #aaa; font-size: 0.95rem; }
 
-        /* --- КОМАНДА: Сетка 3 в ряд --- */
+        /* --- TEAM GRID --- */
         .team-grid {
             display: grid;
-            /* Ровно 3 карточки в ряд, если место есть */
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
             gap: 20px;
         }
-
         .player-card {
-            background-color: var(--card);
+            background: var(--card);
             padding: 20px;
             text-align: center;
             border: 1px solid var(--border);
             position: relative;
         }
-
-        /* Красная линия над ником */
         .player-card::before {
-            content: '';
-            position: absolute;
-            top: 10px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 40px;
-            height: 2px;
-            background-color: var(--accent);
+            content: ''; position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+            width: 30px; height: 2px; background-color: var(--accent);
         }
+        .nickname { color: var(--accent); font-weight: bold; font-size: 1.5rem; margin: 10px 0 5px; display: block; text-transform: uppercase; }
+        .name-role { color: #aaa; font-size: 0.85rem; text-transform: uppercase; line-height: 1.4; }
 
-        .nickname {
-            color: var(--accent);
-            font-weight: bold;
-            font-size: 1.2rem;
-            margin-top: 15px;
-            display: block;
-        }
-
-        .name-role {
-            color: #aaa;
-            font-size: 0.85rem;
-            margin-top: 5px;
-            text-transform: uppercase;
-        }
-
-        /* --- КНОПКА: Строгая, без градиентов --- */
+        /* --- BUTTON --- */
+        .btn-container { text-align: center; margin-top: 60px; }
         .btn {
             display: inline-block;
-            padding: 12px 30px;
-            background: transparent;
-            color: var(--text);
-            text-decoration: none;
-            border: 1px solid var(--accent);
-            text-transform: uppercase;
-            font-size: 0.8rem;
-            letter-spacing: 1px;
-            transition: 0.2s;
-            margin-top: 20px;
+            padding: 15px 40px;
+            background: transparent; color: var(--text); text-decoration: none;
+            border: 1px solid var(--accent); text-transform: uppercase;
+            font-weight: bold; letter-spacing: 1px; transition: 0.3s;
         }
+        .btn:hover { background: var(--accent); color: #000; }
 
-        .btn:hover {
-            background: var(--accent);
-            color: #000;
-        }
-
+        /* --- FOOTER --- */
         footer {
-            text-align: center;
-            padding: 40px;
-            color: #555;
-            border-top: 1px solid var(--border);
+            text-align: center; padding: 40px; color: #555;
+            border-top: 1px solid var(--border); margin-top: 60px; font-size: 0.9rem;
         }
+        .footer-links a { color: var(--accent); text-decoration: none; margin: 0 10px; font-weight: bold; }
+        .footer-links a:hover { text-decoration: underline; }
     </style>
 </head>
 <body>
 
-    <section style="padding-top: 60px; padding-bottom: 20px; text-align: center;">
-        <h1 style="font-size: 3rem; text-transform: uppercase; letter-spacing: 5px; color: white; text-shadow: 0 0 20px rgba(255,59,48,0.5);">
-            Team School CS2
-        </h1>
-        <p style="color: #666; margin-top: 10px;">Киберспортивный клуб школы</p>
-    </section>
+    <header>
+        <h1>Team School CS2</h1>
+        <div class="subtitle">Киберспортивный клуб школы</div>
+    </header>
 
     <section id="news">
         <h2>Последние новости</h2>
-        <div class="news-grid">
-            <article class="news-card">
-                <div>
-                    <span class="date">19.12.2024</span>
-                    <h3 class="news-title">Team School CS2 — Чемпионы района!</h3>
-                    <p class="news-text">Наша команда одержала уверенную победу в финале городского турнира по CS2. Поздравляем ребят!</p>
-                </div>
-            </article>
-            <article class="news-card">
-                <div>
-                    <span class="date">15.12.2024</span>
-                    <h3 class="news-title">Набор в команду открыт</h3>
-                    <p class="news-text">Хочешь играть за Team School CS2? Заполни анкету на странице контактов до 25 декабря.</p>
-                </div>
-            </article>
+        <div class="news-grid" id="news-container">
+            <!-- Сюда JS вставит новости -->
         </div>
     </section>
 
     <section id="team">
         <h2>Наша команда</h2>
-        <div class="team-grid">
-            <div class="player-card">
-                <span class="nickname">z4yro<span>
-                <span class="name-role">Артем Агафонов<br>Капитан</span>
-            </div>
-            <div class="player-card">
-                <span class="nickname">funik</span>
-                <span class="name-role">Степан зверев <br>Снайпер</span>
-            </div>
-            <div class="player-card">
-                <span class="nickname">...</span>
-                <span class="name-role">вакатнов<br>Тактик</span>
-            </div>
+        <div class="team-grid" id="team-container">
+            <!-- Сюда JS вставит игроков -->
         </div>
-        <div style="margin-top: 40px; text-align: center;">
+
+        <div class="btn-container">
             <a href="#contacts" class="btn">Подать заявку в команду</a>
         </div>
     </section>
 
     <footer>
         <p>&copy; 2026 Team School CS2. Все права защищены.</p>
+        <div class="footer-links">
+            <a href="https://t.me/z4yroxxx" target="_blank">Telegram</a>
+        </div>
     </footer>
 
+    <script>
+        // ================= ДАННЫЕ САЙТА (МЕНЯТЬ ЗДЕСЬ) =================
+        const news = [
+            { date: "19.12.2024", title: "Team School CS2 — Чемпионы района!", text: "Наша команда одержала уверенную победу в финале городского турнира по CS2. Поздравляем ребят!" },
+            { date: "15.12.2024", title: "Набор в команду открыт", text: "Хочешь играть за Team School CS2? Заполни анкету на странице контактов до 25 декабря." },
+            { date: "20.12.2024", title: "Тренировки перед каникулами", text: "В эту субботу проводим общую тренировку на карте Mirage. Обязательно приходи, если хочешь попасть в основной состав." }
+        ];
+
+        const team = [
+            { nick: "z4yro", name: "Артем Агафонов", role: "Капитан" },
+            { nick: "funik", name: "Степан Зверев", role: "Снайпер" },
+            { nick: "...", name: "Вакансия", role: "Тактик" },
+            { nick: "...", name: "Вакансия", role: "Рифлер" }
+        ];
+        // =================================================================
+
+        function renderNews() {
+            const container = document.getElementById('news-container');
+            if (news.length === 0) {
+                container.innerHTML = '<p style="color:#666; text-align:center;">Новостей пока нет.</p>';
+                return;
+            }
+            news.forEach(item => {
+                const card = document.createElement('article');
+                card.className = 'news-card';
+                card.innerHTML = `
+                    <span class="date">${item.date}</span>
+                    <h3 class="news-title">${item.title}</h3>
+                    <p class="news-text">${item.text}</p>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function renderTeam() {
+            const container = document.getElementById('team-container');
+            team.forEach(player => {
+                const card = document.createElement('div');
+                card.className = 'player-card';
+                // Если это вакансия, делаем текст чуть иначе
+                const nameDisplay = player.name === "Вакансия" ? "Ищем игрока" : player.name;
+                card.innerHTML = `
+                    <span class="nickname">${player.nick}</span>
+                    <span class="name-role">${nameDisplay}<br>${player.role}</span>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Запуск отрисовки
+        renderNews();
+        renderTeam();
+    </script>
 </body>
 </html>
-
