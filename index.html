@@ -6,116 +6,165 @@
     <title>Team School CS2 | Киберспорт</title>
     <style>
         :root {
-            --primary-color: #2c3e50;
-            --accent-color: #3498db;
-            --bg-color: #f4f7f6;
+            --primary-color: #1f2937;
+            --accent-color: #2563eb;
+            --bg-color: #f3f4f6;
             --card-bg: #ffffff;
+            --text-color: #374151;
+            --text-light: #6b7280;
         }
+
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--bg-color);
-            color: #333;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             margin: 0;
-            padding: 20px;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
             line-height: 1.6;
         }
+
         header {
+            background-color: var(--card-bg);
+            padding: 2rem 1rem;
             text-align: center;
-            margin-bottom: 40px;
-            padding: 20px;
-            background: var(--card-bg);
-            border-radius: 12px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
         }
-        h1 { color: var(--primary-color); margin: 0; }
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-        }
-        .section-title {
-            border-left: 5px solid var(--accent-color);
-            padding-left: 15px;
+
+        h1 {
             color: var(--primary-color);
-            margin-top: 40px;
-            margin-bottom: 20px;
+            margin: 0 0 0.5rem;
+            font-size: 2.5rem;
         }
-        .grid {
+
+        .subtitle {
+            color: var(--text-light);
+            margin: 0;
+            font-size: 1.1rem;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        section {
+            margin-bottom: 3rem;
+        }
+
+        h2 {
+            border-left: 5px solid var(--accent-color);
+            padding-left: 1rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+
+        .cards-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 20px;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
         }
+
         .card {
             background: var(--card-bg);
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-            transition: transform 0.2s;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
         }
-        .card:hover { transform: translateY(-5px); }
-        .card h3 { margin-top: 0; color: var(--accent-color); }
-        .date { color: #7f8c8d; font-size: 0.9em; margin-bottom: 10px; display: block; }
+
+        .news-date {
+            color: var(--accent-color);
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .news-title {
+            color: var(--primary-color);
+            margin: 0 0 0.5rem;
+            font-size: 1.25rem;
+        }
+
+        .news-text {
+            color: var(--text-light);
+            margin: 0;
+        }
+
+        .member-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 0.25rem;
+        }
+
+        .member-role {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
         footer {
             text-align: center;
-            margin-top: 50px;
-            color: #7f8c8d;
-            font-size: 0.9em;
+            padding: 2rem;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 2rem; }
         }
     </style>
 </head>
 <body>
+
     <header>
         <h1>Team School CS2</h1>
-        <p>Официальный сайт школьной киберспортивной команды</p>
+        <p class="subtitle">Официальный сайт школьной киберспортивной команды</p>
     </header>
 
     <div class="container">
-        <h2 class="section-title">Последние новости</h2>
-        <div id="news-container" class="grid"></div>
+        
+        <section>
+            <h2>Последние новости</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="news-date">19.12.2024</div>
+                    <h3 class="news-title">Team School CS2 — Чемпионы района!</h3>
+                    <p class="news-text">Наша команда одержала уверенную победу в финале городского турнира по CS2. Поздравляем ребят!</p>
+                </div>
+                <div class="card">
+                    <div class="news-date">15.12.2024</div>
+                    <h3 class="news-title">Набор в команду открыт</h3>
+                    <p class="news-text">Хочешь играть за Team School CS2? Заполни анкету на странице контактов до 25 декабря.</p>
+                </div>
+            </div>
+        </section>
 
-        <h2 class="section-title">Наша команда</h2>
-        <div id="team-container" class="grid"></div>
+        <section>
+            <h2>Наша команда</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="member-name">Алексей «Storm» Иванов</div>
+                    <p class="member-role">Капитан</p>
+                </div>
+                <div class="card">
+                    <div class="member-name">Мария «Viper» Петрова</div>
+                    <p class="member-role">Снайпер</p>
+                </div>
+                <div class="card">
+                    <div class="member-name">Дмитрий «Flash» Сидоров</div>
+                    <p class="member-role">Тактик</p>
+                </div>
+            </div>
+        </section>
+
     </div>
 
     <footer>
         &copy; 2024 Team School CS2. Все права защищены.
     </footer>
 
-    <script>
-        fetch('data.json')
-            .then(response => {
-                if (!response.ok) throw new Error('Не удалось загрузить data.json');
-                return response.json();
-            })
-            .then(data => {
-                // Рендер новостей
-                const newsContainer = document.getElementById('news-container');
-                data.news.forEach(news => {
-                    const card = document.createElement('div');
-                    card.className = 'card';
-                    card.innerHTML = `
-                        <span class="date">\${news.date}</span>
-                        <h3>\${news.title}</h3>
-                        <p>\${news.text}</p>
-                    `;
-                    newsContainer.appendChild(card);
-                });
-
-                // Рендер команды
-                const teamContainer = document.getElementById('team-container');
-                data.team.forEach(member => {
-                    const card = document.createElement('div');
-                    card.className = 'card';
-                    card.innerHTML = `
-                        <h3>\${member.name}</h3>
-                        <p><strong>Роль:</strong> \${member.role}</p>
-                    `;
-                    teamContainer.appendChild(card);
-                });
-            })
-            .catch(error => {
-                console.error('Ошибка:', error);
-                document.body.innerHTML = '<h1 style="text-align:center; margin-top:50px;">Ошибка загрузки данных! Проверьте файл data.json.</h1>';
-            });
-    </script>
 </body>
 </html>
